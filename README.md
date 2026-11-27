@@ -26,6 +26,8 @@ The last command replays the included two-message fixture at 2× speed and print
 
 This offline demo reads stored records; it needs no modem and sends no traffic. The fixture is an example, not a performance benchmark.
 
+For a short presentation and the remaining in-game checks, see [the demo guide](DEMO.md).
+
 ## Install in OpenOS
 
 Copy this repository onto an OpenOS computer with a screen, GPU, keyboard, modem, and writable filesystem. From the repository root:
