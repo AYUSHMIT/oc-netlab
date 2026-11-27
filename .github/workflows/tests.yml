@@ -9,6 +9,9 @@ jobs:
   lua:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
@@ -20,7 +23,7 @@ jobs:
       - name: Install Lua
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y lua${{ matrix.lua }}
+          sudo apt-get install --no-install-recommends -y ripgrep lua${{ matrix.lua }}
       - name: Compile all Lua sources
         run: |
           rg --files openos installer tests examples -g '*.lua' -0 | xargs -0 -n 1 luac${{ matrix.lua }} -p
