@@ -1,5 +1,7 @@
 # oc-netlab
 
+[![Tests](https://github.com/AYUSHMIT/oc-netlab/actions/workflows/tests.yml/badge.svg)](https://github.com/AYUSHMIT/oc-netlab/actions/workflows/tests.yml)
+
 A terminal network debugger for **OpenComputers running OpenOS in Minecraft**. Inspect modem messages, filter a live event view, save JSONL captures, and replay a trace at a chosen speed.
 
 The project combines a small capture library with an interactive Lua CLI. Its useful engineering pieces are event-driven collection, a bounded display buffer, buffered file writes, reversible modem instrumentation, and a replay dispatcher.

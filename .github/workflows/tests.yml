@@ -1,0 +1,31 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lua:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        lua: ["5.2", "5.3"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Lua
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y lua${{ matrix.lua }}
+      - name: Compile all Lua sources
+        run: |
+          rg --files openos installer tests examples -g '*.lua' -0 | xargs -0 -n 1 luac${{ matrix.lua }} -p
+          luac${{ matrix.lua }} -p openos/bin/netlab
+      - name: Run unit and regression tests
+        run: lua${{ matrix.lua }} tests/run.lua
+      - name: Replay the sample capture
+        run: lua${{ matrix.lua }} examples/replay.lua examples/captures/sample.jsonl 2
